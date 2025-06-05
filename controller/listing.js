@@ -1,9 +1,29 @@
-const Listing = require("../models/listing.js");
-const { listingSchema } = require("../Schema.js");
+const Listing = require("../models/listing");
+const Joi = require("joi");
 const ExpressError = require("../utils/ExpressError");
-const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
-const mapboxToken = process.env.MAP_TOKEN;
-const geocodingClient = mbxGeocoding({ accessToken: mapboxToken });
+
+// Joi validation schema for incoming listing data
+const listingValidationSchema = Joi.object({
+  listing: Joi.object({
+    title: Joi.string().required(),
+    description: Joi.string().required(),
+    location: Joi.string().required(),
+    country: Joi.string().required(),
+    price: Joi.number().required().min(0),
+    category: Joi.string()
+      .valid(
+        "mountains",
+        "farms",
+        "skistation",
+        "rooms",
+        "castles",
+        "pools",
+        "camping",
+        "cities"
+      )
+      .required(),
+  }).required(),
+});
 
 module.exports.index = async (req, res) => {
   const allListing = await Listing.find({});
@@ -16,35 +36,26 @@ module.exports.newform = (req, res) => {
 
 module.exports.create = async (req, res, next) => {
   try {
-    const result = listingSchema.validate(req.body);
-    if (result.error) throw new ExpressError(result.error.details[0].message, 400);
+    // Validate request body
+    const { error } = listingValidationSchema.validate(req.body);
+    if (error) throw new ExpressError(error.details[0].message, 400);
+
     if (!req.file) throw new ExpressError("Image upload failed", 400);
-
-    // Get coordinates using Mapbox
-    const geoData = await geocodingClient.forwardGeocode({
-      query: req.body.listing.location,
-      limit: 1
-    }).send();
-
-    const geometry = geoData.body.features[0]?.geometry;
-    if (!geometry) throw new ExpressError("Invalid location", 400);
 
     const newListing = new Listing({
       ...req.body.listing,
-      geometry: geometry,
       image: {
         url: req.file.path,
-        filename: req.file.filename
+        filename: req.file.filename,
       },
-      owner: req.user._id
+      owner: req.user._id,
     });
 
     await newListing.save();
     req.flash("success", "New listing created");
     res.redirect("/listings");
   } catch (err) {
-    req.flash("error", err.message || "Something went wrong");
-    res.redirect("/listings/new");
+    next(err);
   }
 };
 
@@ -70,22 +81,15 @@ module.exports.update = async (req, res, next) => {
     const { id } = req.params;
     const updatedData = { ...req.body.listing };
 
-    // Update location coordinates if location is changed
-    if (req.body.listing.location) {
-      const geoData = await geocodingClient.forwardGeocode({
-        query: req.body.listing.location,
-        limit: 1
-      }).send();
+    // Validate updated data (optional - can reuse validation)
+    const { error } = listingValidationSchema.validate(req.body);
+    if (error) throw new ExpressError(error.details[0].message, 400);
 
-      const geometry = geoData.body.features[0]?.geometry;
-      if (geometry) updatedData.geometry = geometry;
-    }
-
-    // Only update image if new file uploaded
+    // Update image only if new file uploaded
     if (req.file) {
       updatedData.image = {
         url: req.file.path,
-        filename: req.file.filename
+        filename: req.file.filename,
       };
     }
 

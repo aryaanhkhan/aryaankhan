@@ -23,19 +23,40 @@
           <div class="invalid-feedback">Image required.</div>
         </div>
 
-        <div class="row">
-          <div class="mb-3 col-md-4">
-            <label for="price" class="form-label">Price</label>
-            <input name="listing[price]" placeholder="Enter price" type="number" class="form-control" required>
-            <div class="invalid-feedback">Price required.</div>
-          </div>
+      <div class="row">
+  <!-- Price Field -->
+  <div class="mb-3 col-md-4">
+    <label for="price" class="form-label">Price</label>
+    <input name="listing[price]" id="price" placeholder="Enter price" type="number" class="form-control" required>
+    <div class="invalid-feedback">Price required.</div>
+  </div>
 
-          <div class="mb-3 col-md-8">
-            <label for="country" class="form-label">Country</label>
-            <input name="listing[country]" placeholder="Enter country" type="text" class="form-control" required>
-            <div class="invalid-feedback">Country required.</div>
-          </div>
-        </div>
+  <!-- Country Field -->
+  <div class="mb-3 col-md-4">
+    <label for="country" class="form-label">Country</label>
+    <input name="listing[country]" id="country" placeholder="Enter country" type="text" class="form-control" required>
+    <div class="invalid-feedback">Country required.</div>
+  </div>
+
+  <!-- Dropdown Field -->
+ <div class="mb-3 col-md-4">
+  <label for="dropdown" class="form-label">Category</label>
+  <select name="listing[category]" id="dropdown" class="form-control" required>
+    <option value="">Select Category</option>
+    <option value="mountains">Mountains</option>
+    <option value="farms">Farms</option>
+    <option value="skistation">Ski Station</option>
+    <option value="rooms">Rooms</option>
+    <option value="castles">Castles</option>
+    <option value="pools">Pools</option>
+    <option value="camping">Camping</option>
+    <option value="cities">Cities</option>
+  </select>
+  <div class="invalid-feedback">Option selection required.</div>
+</div>
+
+</div>
+
 
         <div class="mb-3">
           <label for="location" class="form-label">Location</label>

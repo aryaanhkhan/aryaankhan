@@ -6,25 +6,34 @@ const listingSchema = new Schema({
   description: String,
   image: {
     url: String,
-    filename: String
+    filename: String,
   },
   price: Number,
   location: String,
   country: String,
   owner: {
     type: Schema.Types.ObjectId,
-    ref: "User"
+    ref: "User",
   },
   reviews: [
     {
       type: Schema.Types.ObjectId,
-      ref: "Review"
-    }
+      ref: "Review",
+    },
   ],
   category: {
-    type:String,
-    enum:["mountains","farms","skistation","rooms","castles","pools","camping","cities"]
-  }
+    type: String,
+    enum: [
+      "mountains",
+      "farms",
+      "skistation",
+      "rooms",
+      "castles",
+      "pools",
+      "camping",
+      "cities",
+    ],
+  },
 });
 
 module.exports = mongoose.model("Listing", listingSchema);
