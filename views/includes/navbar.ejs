@@ -1,0 +1,51 @@
+   <style>
+    .btn-search{
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+    }
+
+    .search{
+      width: 500px;
+      border-radius: 50px;
+     
+    }
+   </style>
+   
+   <!-- Navigation bar -->
+   <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-solid fa-compass"></i></a>
+    <button class="navbar-toggler"
+            type="button" 
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavAltMarkup" >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+<div class="navbar-nav ms-auto">
+  <form class="d-flex" role="search">
+      <input class="form-control me-2 search" type="search" placeholder="Search destinations" aria-label="Search"/>
+      <button class="btn btn-outline-danger btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+</div>
+ 
+     <!-- Right-aligned buttons -->
+<div class="navbar-nav ms-auto">
+  <a class="nav-link btn btn-outline-danger" style="display: flex;align-items: center;justify-content: center; height: 40px; width: 40px; background-color: #ff4d4d; border-radius: 0.5rem; margin-right: 1rem;" href="/listings/new"><i class="fa-solid fa-plus"></i></a>
+  <% if (!currentUser) { %>
+    <a class="nav-link btn btn-outline-primary me-2" href="/login"><b>Login</b></a>
+    <a class="nav-link btn btn-outline-primary me-2" href="/signup"><b>Sign Up</b></a>
+  <% } else { %>
+    <a class="nav-link btn btn-outline-danger" href="/logout"><b>Log Out</b></a>
+  <% } %>
+</div>
+
+    </div>
+  </div>
+</nav>
+<!-- Navbar-END -->

@@ -1,0 +1,144 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3 mb-5">
+  <div class="col-md-8 offset-md-1 col-lg-6 offset-lg-1">
+    <form action="/login" method="POST" class="needs-validation" novalidate>
+      <div class="card shadow animate__animated animate__fadeIn" style="max-width: 650px;">
+        <div class="card-body p-5">
+          <h1 class="text-center mb-4 display-5 fw-bold">Login</h1>
+
+      <% if (error && error.length > 0) { %>
+     <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error[0] %> <!-- Show first error -->
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+     </div>
+    <% } %>
+
+
+          <div class="mb-3">
+            <label for="username" class="form-label">Username or Email</label>
+            <input name="username" type="text" class="form-control" 
+                   placeholder="Enter username or email" required autofocus
+                   autocomplete="username"
+                   style="max-width: 500px; height: 45px;">
+            <div class="invalid-feedback">Please enter your username or email</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group" style="max-width: 500px;">
+              <input name="password" type="password" class="form-control" 
+                     id="passwordInput" placeholder="Enter password" required
+                     autocomplete="current-password"
+                     style="height: 45px;">
+              <button class="btn btn-outline-secondary" type="button" id="togglePassword" style="height: 45px;">
+                <i class="bi bi-eye-slash"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback">Please enter your password</div>
+            <div class="mt-2 text-end">
+              <a href="/forgot-password" class="text-decoration-none small">Forgot Password?</a>
+            </div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+            <label class="form-check-label" for="rememberMe">Remember me</label>
+          </div>
+
+          <div class="d-grid gap-2" style="max-width: 500px;">
+            <button type="submit" class="btn btn-primary py-2" style="height: 45px;">
+              <span class="submit-text">Login</span>
+              <div class="spinner-border spinner-border-sm d-none" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="text-center mt-4">
+            <span class="text-muted">Or continue with</span>
+          </div>
+
+          <div class="d-flex gap-2 justify-content-center mt-3">
+            <a href="#" class="btn btn-outline-dark social-btn">
+              <i class="bi bi-google"></i>
+            </a>
+            <a href="#" class="btn btn-outline-dark social-btn">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="#" class="btn btn-outline-dark social-btn">
+              <i class="bi bi-github"></i>
+            </a>
+          </div>
+
+          <div class="text-center mt-4">
+            Don't have an account? <a href="/signup" class="text-decoration-none">Sign up</a>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+body{
+    background-color: #080808;
+}
+
+  .animate__animated { animation-duration: 0.5s; }
+  .social-btn { transition: transform 0.2s; }
+  .social-btn:hover { transform: translateY(-2px); }
+  .card { 
+    border-radius: 1.5rem; 
+    border: none;
+    min-width: 500px;
+  }
+  .form-control:focus { 
+    box-shadow: none; 
+    border-color: #666;
+  }
+  @media (max-width: 768px) {
+    .card {
+      min-width: auto;
+      margin: 0 15px;
+    }
+    .col-md-8 {
+      max-width: 100%;
+      flex: 0 0 100%;
+    }
+  }
+</style>
+
+<script>
+  // Password visibility toggle
+  const togglePassword = document.querySelector('#togglePassword');
+  const passwordInput = document.querySelector('#passwordInput');
+  
+  togglePassword.addEventListener('click', () => {
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+    togglePassword.querySelector('i').classList.toggle('bi-eye');
+    togglePassword.querySelector('i').classList.toggle('bi-eye-slash');
+  });
+
+  // Form submission handler
+  document.querySelector('form').addEventListener('submit', (e) => {
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.querySelector('.submit-text').classList.add('d-none');
+    submitBtn.querySelector('.spinner-border').classList.remove('d-none');
+  });
+
+  // Real-time validation
+  document.querySelectorAll('.form-control').forEach(input => {
+    input.addEventListener('input', () => {
+      if (input.checkValidity()) {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      } else {
+        input.classList.remove('is-valid');
+        input.classList.add('is-invalid');
+      }
+    });
+  });
+</script>
